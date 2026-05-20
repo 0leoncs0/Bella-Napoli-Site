@@ -1,0 +1,302 @@
+/* ============================================================
+   global.css — Bella Napoli Design System
+   Paleta: vermelho #A41616, creme #F8F2E9, laranja #F07828
+   Tipografia: Playfair Display (título) + Nunito (corpo)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:       #A41616;
+  --primary-dark:  #7D1010;
+  --primary-light: #C94040;
+  --orange:        #F07828;
+  --orange-light:  #FFF0E5;
+  --cream:         #F8F2E9;
+  --cream-dark:    #EDE4D6;
+  --white:         #FFFFFF;
+  --text:          #2D2020;
+  --text-muted:    #7A6060;
+  --green:         #2A9D5C;
+  --red-soft:      #FFF0F0;
+  --shadow-sm:     0 2px 8px rgba(164,22,22,.10);
+  --shadow-md:     0 4px 20px rgba(164,22,22,.15);
+  --shadow-lg:     0 8px 40px rgba(164,22,22,.20);
+  --radius:        14px;
+  --radius-sm:     8px;
+  --radius-lg:     22px;
+  --transition:    .22s cubic-bezier(.4,0,.2,1);
+  --max-w:         780px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── AppBar / Header ───────────────────────────────────────── */
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 60px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+
+.appbar__back {
+  background: none;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 50%;
+  transition: background var(--transition);
+}
+.appbar__back:hover { background: rgba(255,255,255,.15); }
+
+.appbar__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  flex: 1;
+  text-align: center;
+}
+
+.appbar__actions { display: flex; gap: 4px; }
+
+.appbar__icon-btn {
+  background: none;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  font-size: 22px;
+  padding: 8px;
+  border-radius: 50%;
+  position: relative;
+  transition: background var(--transition);
+}
+.appbar__icon-btn:hover { background: rgba(255,255,255,.15); }
+
+.badge {
+  position: absolute;
+  top: 2px; right: 2px;
+  background: var(--orange);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* ─── Container ─────────────────────────────────────────────── */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ─── Cards ─────────────────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+/* ─── Botões ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: var(--white);
+}
+.btn--primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+.btn--orange {
+  background: var(--orange);
+  color: var(--white);
+}
+.btn--orange:hover { background: #D96818; transform: translateY(-1px); }
+
+.btn--outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+.btn--outline:hover { background: var(--red-soft); }
+
+.btn--full { width: 100%; }
+
+.btn:disabled {
+  background: #ccc;
+  color: #888;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ─── Badges de categoria ────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+}
+.chip--active { background: var(--primary); color: white; }
+.chip--inactive { background: var(--white); color: var(--primary); border-color: var(--primary); }
+
+/* ─── Snackbar (Toast) ───────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  background: #2D2020;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: toastIn .3s forwards, toastOut .3s 2.7s forwards;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.toast--green { border-left: 4px solid var(--green); }
+.toast--red   { border-left: 4px solid var(--primary); }
+
+@keyframes toastIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+/* ─── Modal / Dialog ─────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--transition);
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  width: min(420px, 92vw);
+  text-align: center;
+  transform: scale(.92);
+  transition: transform var(--transition);
+  box-shadow: var(--shadow-lg);
+}
+.modal-overlay.open .modal { transform: scale(1); }
+
+.modal__icon { font-size: 48px; margin-bottom: 12px; }
+.modal__title { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; color: var(--primary); }
+.modal__body  { color: var(--text-muted); font-size: .95rem; margin-bottom: 24px; line-height: 1.5; }
+.modal__actions { display: flex; gap: 12px; justify-content: center; }
+
+/* ─── Empty State ────────────────────────────────────────────── */
+.empty-state {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+  gap: 12px;
+}
+.empty-state__icon { font-size: 64px; opacity: .35; }
+.empty-state__title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--text); }
+.empty-state__sub   { color: var(--text-muted); font-size: .9rem; }
+
+/* ─── Scrollbar personalizada ────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--cream-dark); border-radius: 3px; }
+
+/* ─── Animações de entrada ───────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .4s ease both; }
+
+/* ─── Loading spinner ────────────────────────────────────────── */
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--cream-dark);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin: 40px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Status badge ───────────────────────────────────────────── */
+.status-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 20px;
+  font-size: .82rem; font-weight: 700;
+}
+.status-badge--preparo { background: #FFF3E0; color: #E65100; }
+.status-badge--entregue{ background: #E8F5E9; color: #2E7D32; }

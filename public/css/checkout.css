@@ -1,0 +1,104 @@
+/* checkout.css */
+
+.checkout-form {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group label {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-size: .97rem;
+  background: var(--white);
+  color: var(--text);
+  transition: border-color var(--transition);
+  outline: none;
+}
+.form-input:focus { border-color: var(--primary); }
+.form-input.error { border-color: var(--primary); background: var(--red-soft); }
+
+/* Pagamento */
+.pagamento-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pag-option {
+  flex: 1;
+  min-width: 80px;
+  padding: 12px 8px;
+  border: 2px solid var(--cream-dark);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: .82rem;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+.pag-option .pag-icon { font-size: 22px; }
+.pag-option:hover { border-color: var(--primary); color: var(--primary); }
+.pag-option.selected {
+  border-color: var(--primary);
+  background: var(--red-soft);
+  color: var(--primary);
+}
+
+/* Resumo do pedido */
+.resumo-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.resumo-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.resumo-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: .88rem;
+  color: var(--text-muted);
+  padding: 5px 0;
+}
+
+.resumo-total {
+  border-top: 2px solid var(--cream-dark);
+  margin-top: 10px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text);
+}

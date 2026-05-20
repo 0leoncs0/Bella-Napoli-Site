@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Pedidos — Bella Napoli</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/meus-pedidos.css">
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__back" onclick="history.back()">←</button>
+    <span class="appbar__title">Meus Pedidos</span>
+    <div class="appbar__actions">
+      <a href="/carrinho.html" class="appbar__icon-btn" style="position:relative;text-decoration:none">
+        🛒 <span class="badge cart-badge" style="display:none">0</span>
+      </a>
+    </div>
+  </header>
+
+  <div id="pedidos-root"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/meus-pedidos.js"></script>
+</body>
+</html>

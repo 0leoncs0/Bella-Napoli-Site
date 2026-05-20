@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella Napoli — Pizzaria</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="home-body">
+
+  <!-- AppBar -->
+  <header class="appbar">
+    <div style="width:40px"></div>
+    <span class="appbar__title">Bella Napoli</span>
+    <div class="appbar__actions">
+      <a href="/carrinho.html" class="appbar__icon-btn" aria-label="Carrinho" style="position:relative;text-decoration:none">
+        🛒
+        <span class="badge cart-badge" style="display:none">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Carrossel de banners -->
+    <div class="banner-carousel">
+      <div class="banner-track">
+        <a class="banner-slide banner-slide--red" href="/promocao-terca.html" style="text-decoration:none">
+          <div class="banner__label">Oferta especial</div>
+          <div class="banner__title">Promoção de Terça!</div>
+          <div class="banner__sub">30% OFF em todas as salgadas</div>
+          <div class="banner__cta">Ver promoção →</div>
+        </a>
+        <a class="banner-slide banner-slide--orange" href="/combo-familia.html" style="text-decoration:none">
+          <div class="banner__label">Mais por menos</div>
+          <div class="banner__title">Combo Família</div>
+          <div class="banner__sub">2 Pizzas + 1 Bebida 2L • R$ 99,90</div>
+          <div class="banner__cta">Montar combo →</div>
+        </a>
+      </div>
+    </div>
+    <div class="banner-dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- 2. Categorias -->
+    <div class="section-title">Categorias</div>
+    <div class="categorias-grid">
+      <a href="/cardapio.html?categoria=Salgadas" class="categoria-btn" style="text-decoration:none">
+        <div class="cat-icon"><span>🍕</span></div>
+        <span class="cat-label">Salgadas</span>
+      </a>
+      <a href="/cardapio.html?categoria=Doces" class="categoria-btn" style="text-decoration:none">
+        <div class="cat-icon"><span>🍫</span></div>
+        <span class="cat-label">Doces</span>
+      </a>
+      <a href="/cardapio.html?categoria=Bebidas" class="categoria-btn" style="text-decoration:none">
+        <div class="cat-icon"><span>🥤</span></div>
+        <span class="cat-label">Bebidas</span>
+      </a>
+    </div>
+
+    <!-- 3. Ações -->
+    <div class="home-actions">
+      <a href="/cardapio.html?categoria=Todos" class="btn btn--primary btn--full">
+        🍽 Ver Cardápio Completo
+      </a>
+      <a href="/meus-pedidos.html" class="btn btn--outline btn--full">
+        📋 Meus Pedidos
+      </a>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

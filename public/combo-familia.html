@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combo Família — Bella Napoli</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/combo.css">
+</head>
+<body>
+
+  <header class="appbar" style="background:var(--orange)">
+    <button class="appbar__back" onclick="history.back()">←</button>
+    <span class="appbar__title">Combo Família</span>
+    <div class="appbar__actions">
+      <a href="/carrinho.html" class="appbar__icon-btn" style="position:relative;text-decoration:none">
+        🛒 <span class="badge cart-badge" style="display:none">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Banner do combo -->
+  <div class="combo-banner">
+    <div class="combo-title">Combo Família</div>
+    <div class="combo-desc">2 Pizzas + 1 Bebida 2L</div>
+    <div class="combo-preco">R$ 99,90</div>
+    <div class="combo-economia" id="combo-economia" style="display:none"></div>
+  </div>
+
+  <!-- Seleção dos itens -->
+  <div class="combo-body">
+    <div>
+      <div class="combo-section-title">🍕 Pizza 1</div>
+      <div id="slot-pizza1"></div>
+    </div>
+    <div>
+      <div class="combo-section-title">🍕 Pizza 2</div>
+      <div id="slot-pizza2"></div>
+    </div>
+    <div>
+      <div class="combo-section-title">🥤 Bebida</div>
+      <div id="slot-bebida"></div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="combo-bottom-bar">
+    <button class="btn btn--orange btn--full" id="btn-add-combo" disabled>
+      Selecione os 3 itens para continuar
+    </button>
+  </div>
+
+  <!-- Bottom Sheet (modal de seleção) -->
+  <div class="bottom-sheet-overlay" id="sheet-overlay">
+    <div class="bottom-sheet">
+      <div class="bottom-sheet__header">
+        <span id="sheet-title">Escolher item</span>
+        <button class="bottom-sheet__close" id="sheet-close">✕</button>
+      </div>
+      <div class="bottom-sheet__list" id="sheet-list"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/combo.js"></script>
+</body>
+</html>

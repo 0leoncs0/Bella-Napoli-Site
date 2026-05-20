@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Bella Napoli</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/checkout.css">
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__back" onclick="history.back()">←</button>
+    <span class="appbar__title">Checkout</span>
+    <div style="width:48px"></div>
+  </header>
+
+  <div class="checkout-form">
+
+    <!-- Endereço -->
+    <div class="form-group">
+      <label for="input-endereco">Endereço de entrega</label>
+      <input type="text" id="input-endereco" class="form-input"
+        placeholder="Rua, número, bairro..." autocomplete="street-address">
+    </div>
+
+    <!-- Pagamento -->
+    <div class="form-group">
+      <label>Forma de pagamento</label>
+      <div class="pagamento-options">
+        <button class="pag-option" data-pag="Dinheiro">
+          <span class="pag-icon">💵</span>Dinheiro
+        </button>
+        <button class="pag-option" data-pag="Cartão">
+          <span class="pag-icon">💳</span>Cartão
+        </button>
+        <button class="pag-option" data-pag="Pix">
+          <span class="pag-icon">⚡</span>Pix
+        </button>
+      </div>
+    </div>
+
+    <!-- Resumo -->
+    <div class="resumo-card">
+      <h3>Resumo do pedido</h3>
+      <div id="resumo-itens"></div>
+      <div class="resumo-total">
+        <span>Total</span>
+        <span id="resumo-total">R$ 0,00</span>
+      </div>
+    </div>
+
+    <button class="btn btn--primary btn--full" id="btn-confirmar">
+      ✅ Confirmar Pedido
+    </button>
+  </div>
+
+  <!-- Modal de confirmação -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal__icon">🍕</div>
+      <div class="modal__title">Pedido Confirmado!</div>
+      <div class="modal__body">Seu pedido está sendo preparado com todo o carinho da Bella Napoli!</div>
+      <div class="modal__actions">
+        <button class="btn btn--primary" id="btn-modal-ok">Ver meus pedidos</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

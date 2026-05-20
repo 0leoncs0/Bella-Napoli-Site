@@ -1,0 +1,77 @@
+/* cardapio.css */
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  background: var(--white);
+  border-bottom: 1px solid var(--cream-dark);
+  position: sticky; top: 60px; z-index: 10;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.pizza-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.pizza-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  color: inherit;
+}
+.pizza-card:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+
+.pizza-card__img {
+  width: 72px; height: 72px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.pizza-card__img img {
+  width: 100%; height: 100%;
+  object-fit: cover; border-radius: var(--radius-sm);
+}
+
+.pizza-card__info { flex: 1; min-width: 0; }
+
+.pizza-card__nome {
+  font-weight: 800;
+  font-size: .97rem;
+  margin-bottom: 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.pizza-card__desc {
+  font-size: .82rem;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.pizza-card__preco {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--green);
+  white-space: nowrap;
+  flex-shrink: 0;
+}

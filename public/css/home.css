@@ -1,0 +1,157 @@
+/* home.css — Página Inicial */
+
+.home-body { background: var(--cream); }
+
+/* ─── Carrossel de banners ────────────────────────────────────── */
+.banner-carousel {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  margin: 16px 16px 0;
+  border-radius: var(--radius-lg);
+}
+
+.banner-track {
+  display: flex;
+  height: 100%;
+  transition: transform .5s cubic-bezier(.4,0,.2,1);
+}
+
+.banner-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Textura pseudo-decorativa */
+.banner-slide::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(255,255,255,.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.banner-slide--red   { background: linear-gradient(135deg, #A41616 0%, #C94040 100%); }
+.banner-slide--orange{ background: linear-gradient(135deg, #E06010 0%, #F07828 100%); }
+
+.banner__label {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.8);
+  margin-bottom: 6px;
+}
+
+.banner__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: white;
+  line-height: 1.15;
+  text-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.banner__sub {
+  color: rgba(255,255,255,.85);
+  font-size: .9rem;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.banner__cta {
+  margin-top: 14px;
+  background: rgba(255,255,255,.22);
+  color: white;
+  border: 2px solid rgba(255,255,255,.6);
+  padding: 7px 20px;
+  border-radius: 20px;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  backdrop-filter: blur(4px);
+}
+
+/* Dots do carrossel */
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 4px;
+  background: var(--cream-dark);
+  transition: all .3s;
+  cursor: pointer;
+}
+.dot.active { background: var(--primary); width: 20px; }
+
+/* ─── Seção "Categorias" ─────────────────────────────────────── */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 20px 16px 12px;
+}
+
+.categorias-grid {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 16px;
+  gap: 8px;
+}
+
+.categoria-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  transition: transform var(--transition);
+  padding: 8px;
+  border-radius: var(--radius);
+}
+.categoria-btn:hover { transform: translateY(-3px); }
+.categoria-btn:hover .cat-icon { background: var(--primary); }
+.categoria-btn:hover .cat-icon span { filter: brightness(0) invert(1); }
+
+.cat-icon {
+  width: 64px; height: 64px;
+  background: var(--red-soft);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  transition: background var(--transition);
+}
+
+.cat-label {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ─── Botões de ação home ────────────────────────────────────── */
+.home-actions {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

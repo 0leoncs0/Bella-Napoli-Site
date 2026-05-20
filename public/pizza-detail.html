@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza — Bella Napoli</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/pizza-detail.css">
+</head>
+<body>
+
+  <header class="appbar">
+    <button class="appbar__back" onclick="history.back()">←</button>
+    <span class="appbar__title" id="page-title">Detalhes</span>
+    <div class="appbar__actions">
+      <a href="/carrinho.html" class="appbar__icon-btn" style="position:relative;text-decoration:none">
+        🛒 <span class="badge cart-badge" style="display:none">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Imagem -->
+  <div class="detail-img-wrap" id="detail-img"></div>
+
+  <!-- Conteúdo -->
+  <div class="detail-body">
+    <h1 class="detail-nome" id="detail-nome"></h1>
+    <p class="detail-desc" id="detail-desc"></p>
+
+    <!-- Adicionais (só salgadas) -->
+    <div class="adicionais-section" id="adicionais-wrap">
+      <h3>Adicionais</h3>
+      <label class="adicional-item">
+        <input type="checkbox" id="cb-queijo">
+        <span label>Extra queijo</span>
+        <span class="adicional-preco">+R$ 5,00</span>
+      </label>
+      <label class="adicional-item">
+        <input type="checkbox" id="cb-borda">
+        <span label>Borda recheada</span>
+        <span class="adicional-preco">+R$ 8,00</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Barra inferior fixa -->
+  <div class="bottom-bar">
+    <div class="qty-control">
+      <button class="qty-btn" id="btn-menos" disabled>−</button>
+      <span class="qty-value" id="qty-val">1</span>
+      <button class="qty-btn" id="btn-mais">+</button>
+    </div>
+    <button class="btn btn--primary btn--full" id="btn-add">Adicionar</button>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/pizza-detail.js"></script>
+</body>
+</html>
